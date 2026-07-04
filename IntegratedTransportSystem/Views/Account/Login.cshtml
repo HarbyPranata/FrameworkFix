@@ -1,0 +1,308 @@
+﻿@model IntegratedTransportSystem.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>Login - IPTMS</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body {
+            min-height: 100vh;
+            background: #f5f7fb;
+        }
+
+        .left-panel {
+            background: linear-gradient(
+                135deg,
+                #2563EB,
+                #1E40AF);
+
+            color: white;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: 50px;
+        }
+
+        .right-panel {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+
+            border: none;
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 40px
+                rgba(0,0,0,0.08);
+
+            padding: 40px;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+
+            border-radius: 50%;
+            background: white;
+            color: #2563EB;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .btn-login {
+            background: #2563EB;
+            border: none;
+        }
+
+        .btn-login:hover {
+            background: #1E40AF;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 11px;
+            right: 15px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-6 d-none d-lg-flex left-panel">
+
+                <div class="logo mb-4">
+                    <i class="bi bi-bus-front"></i>
+                </div>
+
+                <h1 class="fw-bold text-center">
+                    Integrated Public Transportation
+                    Management System
+                </h1>
+
+                <p class="mt-4 text-center">
+
+                    Cari Bus<br>
+                    Pesan Tiket<br>
+                    Lacak Bus Realtime<br>
+                    Kelola Pengaduan
+
+                </p>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-6 right-panel">
+
+                <div class="card login-card">
+
+                    <div class="text-center mb-4">
+
+                        <h2 class="fw-bold">
+                            Welcome Back
+                        </h2>
+
+                        <p class="text-muted">
+                            Login ke Sistem IPTMS
+                        </p>
+
+                    </div>
+
+                    <form asp-action="Login"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- EMAIL -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Email"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Masukkan email" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- PASSWORD -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Password"
+                                   class="form-label">
+                            </label>
+
+                            <div class="password-container">
+
+                                <input asp-for="Password"
+                                       class="form-control"
+                                       id="passwordInput"
+                                       placeholder="Masukkan password" />
+
+                                <i class="bi bi-eye-slash
+                                      toggle-password"
+                                   id="togglePassword">
+                                </i>
+
+                            </div>
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- REMEMBER -->
+
+                        <div class="form-check mb-4">
+
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="RememberMe"
+                                   class="form-check-label">
+                            </label>
+
+                        </div>
+
+                        <!-- BUTTON -->
+
+                        <button type="submit"
+                                class="btn btn-primary
+                                   btn-login
+                                   w-100">
+
+                            Login
+
+                        </button>
+
+                        <!-- LINKS -->
+
+                        <div class="text-center mt-4">
+
+                            <a asp-action="ForgotPassword">
+                                Lupa Password?
+                            </a>
+
+                            <hr>
+
+                            Belum punya akun?
+
+                            <a asp-action="Register">
+                                Daftar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const togglePassword =
+            document.getElementById(
+                'togglePassword');
+
+        const passwordInput =
+            document.getElementById(
+                'passwordInput');
+
+        togglePassword
+            .addEventListener(
+                'click',
+                function () {
+
+            const type =
+                passwordInput.getAttribute(
+                    'type') === 'password'
+                    ? 'text'
+                    : 'password';
+
+            passwordInput
+                .setAttribute(
+                    'type',
+                    type);
+
+            this.classList.toggle(
+                'bi-eye');
+
+            this.classList.toggle(
+                'bi-eye-slash');
+        });
+
+    </script>
+
+</body>
+</html>
